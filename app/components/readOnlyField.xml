@@ -1,0 +1,50 @@
+# COMPONENT TEMPLATE: read-only field (caption + value)
+# Used by: scrSectionHead, scrBranchHead (every field in the Reference/Project/Approval Chain cards)
+# Before pasting into Studio: find-and-replace __TAG__ with the screen tag
+# (Requests, Approvals, Edit, SH, BH ...) so every control name stays unique in the app.
+# Also replace __FIELD__ (control-name part, e.g. ExternalRef), __Caption__ and __Column__.
+# Paste with right-click > "Paste code" on the parent container (or the screen).
+- conField__FIELD____TAG__:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      BorderStyle: =BorderStyle.None
+      DropShadow: =DropShadow.None
+      FillPortions: =0
+      Height: =lbl__FIELD____TAG__.Height + lbl__FIELD__Value__TAG__.Height + 4
+      LayoutDirection: =LayoutDirection.Vertical
+      LayoutGap: =4
+      LayoutMinHeight: =16
+      LayoutMinWidth: =16
+      Width: =Parent.Width
+    Children:
+      - lbl__FIELD____TAG__:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(50, 49, 48, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            Text: ="__Caption__"
+            Width: =Parent.Width
+      - lbl__FIELD__Value__TAG__:
+          Control: Label@2.5.1
+          Properties:
+            AutoHeight: =true
+            BorderColor: =RGBA(225, 230, 235, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(30, 41, 59, 1)
+            Fill: =RGBA(248, 250, 252, 1)
+            Font: =Font.'Segoe UI'
+            Height: =36
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingLeft: =10
+            PaddingRight: =10
+            Text: =varSelectedRequest.'__Column__'
+            Width: =Parent.Width

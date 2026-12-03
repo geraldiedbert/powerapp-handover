@@ -1,0 +1,211 @@
+# COMPONENT TEMPLATE: Reject dialog (mandatory comment, writes handoverHistory)
+# Used by: scrSectionHead, scrBranchHead
+# Before pasting into Studio: find-and-replace __TAG__ with the screen tag
+# (Requests, Approvals, Edit, SH, BH ...) so every control name stays unique in the app.
+# Also replace __Role__, __stStage__ (stS1/stS2) and __Signer column__ (Signer 1/Signer 2).
+# Paste at screen level as the LAST child so it renders on top. Open it with
+# Reset(txtRejectComment__TAG__); UpdateContext({locShowRejectDialog: true})
+# and close it in the screen's OnVisible with UpdateContext({locShowRejectDialog: false}).
+# Paste with right-click > "Paste code" on the parent container (or the screen).
+- conRejectOverlay__TAG__:
+    Control: GroupContainer@1.5.0
+    Variant: ManualLayout
+    Properties:
+      BorderStyle: =BorderStyle.None
+      DropShadow: =DropShadow.None
+      Height: =Parent.Height
+      Visible: =locShowRejectDialog
+      Width: =Parent.Width
+    Children:
+      - rectRejectBackdrop__TAG__:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            Fill: =RGBA(15, 23, 42, 0.45)
+            FocusedBorderThickness: =0
+            Height: =Parent.Height
+            HoverFill: =RGBA(15, 23, 42, 0.45)
+            PressedFill: =RGBA(15, 23, 42, 0.45)
+            Width: =Parent.Width
+      - conRejectDialog__TAG__:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderStyle: =BorderStyle.None
+            DropShadow: =DropShadow.Bold
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =340
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =12
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingBottom: =24
+            PaddingLeft: =24
+            PaddingRight: =24
+            PaddingTop: =24
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Width: =520
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - lblRejectTitle__TAG__:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =28
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =18
+                  Text: ="Reject request"
+                  Width: =Parent.Width
+            - lblRejectHint__TAG__:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(71, 85, 105, 1)
+                  Font: =Font.'Segoe UI'
+                  Height: =44
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =12
+                  Text: ="The request goes back to the requestor as a draft. Your reason is shown in Review History."
+                  Width: =Parent.Width
+            - txtRejectComment__TAG__:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  BorderColor: =RGBA(204, 204, 204, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  Default: =""
+                  FillPortions: =1
+                  Font: =Font.'Segoe UI'
+                  HintText: ="Reason for rejection (required)"
+                  HoverBorderColor: =RGBA(16, 110, 190, 1)
+                  LayoutMinHeight: =80
+                  LayoutMinWidth: =16
+                  Mode: =TextMode.MultiLine
+                  PaddingLeft: =10
+                  PaddingTop: =8
+                  PressedBorderColor: =RGBA(0, 120, 212, 1)
+                  Width: =Parent.Width
+            - conRejectButtons__TAG__:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderStyle: =BorderStyle.None
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =40
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  LayoutJustifyContent: =LayoutJustifyContent.End
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Width: =Parent.Width
+                Children:
+                  - btnRejectCancel__TAG__:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =1
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(50, 49, 48, 1)
+                        HoverFill: =RGBA(245, 245, 245, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =UpdateContext({locShowRejectDialog: false});
+                          Reset(txtRejectComment__TAG__)
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(50, 49, 48, 1)
+                        PressedFill: =RGBA(229, 229, 229, 1)
+                        Text: ="Cancel"
+                        Width: =110
+                  - btnRejectConfirm__TAG__:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 1)
+                        DisplayMode: =If(IsBlank(Trim(txtRejectComment__TAG__.Text)), DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =RGBA(196, 49, 75, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(164, 38, 61, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =With(
+                              {
+                                  _latest: LookUp(handoverRequests, ID = varSelectedRequest.ID),
+                                  _comment: Trim(txtRejectComment__TAG__.Text)
+                              },
+                              If(
+                                  IsBlank(_latest),
+                                  UpdateContext({locShowRejectDialog: false});
+                                  Notify("This request could not be found. It may have been deleted.", NotificationType.Error),
+
+                                  // Recheck the latest SharePoint status: someone may have acted already
+                                  _latest.Status.Value <> __stStage__,
+                                  UpdateContext({locShowRejectDialog: false});
+                                  Set(varSelectedRequest, _latest);
+                                  Notify("This request is no longer awaiting __Role__ approval (current status: " & _latest.Status.Value & ").", NotificationType.Warning),
+
+                                  // Recheck identity: button visibility is not authorisation
+                                  !(Lower(_latest.'__Signer column__'.Email) in varMyIds),
+                                  UpdateContext({locShowRejectDialog: false});
+                                  Notify("Only the assigned __Role__ can reject this request.", NotificationType.Error),
+
+                                  // A rejection must always explain why
+                                  IsBlank(_comment),
+                                  Notify("Please enter a reason for the rejection.", NotificationType.Error),
+
+                                  IfError(
+                                      Set(varSelectedRequest, Patch(handoverRequests, _latest, {Status: {Value: stDraft}}));
+                                      Patch(
+                                          handoverHistory,
+                                          Defaults(handoverHistory),
+                                          {
+                                              Title: "Request " & _latest.ID,
+                                              RequestID: _latest.ID,
+                                              Action: "Rejected",
+                                              Stage: "__Role__",
+                                              ActorName: varCurrentUser.displayName,
+                                              ActorEmail: Lower(varCurrentUser.mail),
+                                              Comments: _comment
+                                          }
+                                      );
+                                      UpdateContext({locShowRejectDialog: false});
+                                      Notify("Rejected. The request has been returned to the requestor as a draft.", NotificationType.Success);
+                                      Navigate(scrApprovals, ScreenTransition.Fade),
+                                      Notify("Could not reject the request: " & FirstError.Message, NotificationType.Error)
+                                  )
+                              )
+                          )
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(134, 30, 50, 1)
+                        Text: ="Reject"
+                        Width: =140

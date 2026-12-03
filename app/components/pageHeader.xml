@@ -1,0 +1,72 @@
+# COMPONENT TEMPLATE: page header (Back button, title, actions area)
+# Used by: scrRequestEdit, scrSectionHead, scrBranchHead (scrRequests/scrApprovals use a simpler variant)
+# Before pasting into Studio: find-and-replace __TAG__ with the screen tag
+# (Requests, Approvals, Edit, SH, BH ...) so every control name stays unique in the app.
+# Also replace __Title__. Put the screen's buttons inside conHeaderActions__TAG__.
+# Paste with right-click > "Paste code" on the parent container (or the screen).
+- conHeader__TAG__:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      BorderStyle: =BorderStyle.None
+      DropShadow: =DropShadow.None
+      Fill: =RGBA(255, 255, 255, 1)
+      Height: =72
+      LayoutAlignItems: =LayoutAlignItems.Center
+      LayoutDirection: =LayoutDirection.Horizontal
+      LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+      LayoutMinHeight: =16
+      LayoutMinWidth: =16
+      PaddingLeft: =32
+      PaddingRight: =32
+      Width: =Parent.Width
+    Children:
+      - btnBack__TAG__:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(0, 120, 212, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Segoe UI'
+            Height: =36
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =RGBA(16, 110, 190, 1)
+            HoverFill: =RGBA(229, 243, 255, 1)
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            OnSelect: =Back()
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =RGBA(0, 69, 120, 1)
+            PressedFill: =RGBA(204, 228, 247, 1)
+            Text: ="← Back"
+            Width: =90
+      - lblTitle__TAG__:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(50, 49, 48, 1)
+            FillPortions: =1
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =40
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingLeft: =16
+            Size: =20
+            Text: ="__Title__"
+      - conHeaderActions__TAG__:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderStyle: =BorderStyle.None
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =12
+            LayoutJustifyContent: =LayoutJustifyContent.End
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            Width: =300

@@ -1,0 +1,578 @@
+Screens:
+  scrApprovals:
+    Properties:
+      Fill: =RGBA(248, 248, 248, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - conBodyApprovals:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderStyle: =BorderStyle.None
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height - 72
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =24
+            PaddingLeft: =32
+            PaddingRight: =32
+            PaddingTop: =24
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+            Y: =72
+          Children:
+            - conSearchBarApprovals:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderStyle: =BorderStyle.None
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =40
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingLeft: =10
+                  PaddingRight: =20
+                  Width: =Parent.Width
+                Children:
+                  - txtSearchApprovals:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        Color: =RGBA(50, 49, 48, 1)
+                        Default: =""
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        HintText: ="Search by reference number..."
+                        HoverBorderColor: =RGBA(16, 110, 190, 1)
+                        HoverColor: =RGBA(50, 49, 48, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingLeft: =10
+                        PressedBorderColor: =RGBA(0, 120, 212, 1)
+                        PressedColor: =RGBA(50, 49, 48, 1)
+                        PressedFill: =RGBA(255, 255, 255, 1)
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        Width: =Parent.Width
+                  - iconRefreshApprovals:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 120, 212, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =30
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(0, 90, 170, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Reload
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =Refresh(handoverRequests);
+
+                          Notify(
+                              "Request list refreshed successfully.",
+                              NotificationType.Success
+                          )
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Tooltip: ="Refresh latest information"
+                        Width: =30
+            - lblResultCountApprovals:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(153, 153, 153, 1)
+                  Font: =Font.'Segoe UI'
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =12
+                  Text: =CountRows(galApprovals.AllItems) & " approval(s)"
+                  Width: =Parent.Width
+            - galApprovals:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                  BorderStyle: =BorderStyle.None
+                  Height: =Parent.Height - conSearchBarApprovals.Height - lblResultCountApprovals.Height - 16 - 20 - 16 - 48
+                  Items: |-
+                    =SortByColumns(
+                        AddColumns(
+                            Filter(
+                                Filter(
+                                    handoverRequests,
+                                    'Signer 1'.Email = varCurrentUser.mail ||
+                                    'Signer 2'.Email = varCurrentUser.mail
+                                ),
+                                IsBlank(txtSearchApprovals.Text) ||
+                                txtSearchApprovals.Text in Title ||
+                                StartsWith('Document Type'.Value, txtSearchApprovals.Text)
+                            ),
+                            MyTurn,
+                            If(
+                                ('Signer 1'.Email = varCurrentUser.mail && Status.Value = stS1) ||
+                                ('Signer 2'.Email = varCurrentUser.mail && Status.Value = stS2),
+                                1, 0
+                            )
+                        ),
+                        "MyTurn", SortOrder.Descending,
+                        "Modified", SortOrder.Descending
+                    )
+                  OnSelect: =
+                  TemplatePadding: =8
+                  TemplateSize: =140
+                  Width: =Parent.Width
+                Children:
+                  - conGalleryRowApprovals:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        Height: =140
+                        Width: =Parent.Width-20
+                      Children:
+                        - conCardApprovals:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =RGBA(204, 204, 204, 1)
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Height: =Parent.Height
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =10
+                              PaddingBottom: =12
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                              PaddingTop: =12
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Width: =Parent.Width - 2
+                            Children:
+                              - conCardLeftApprovals:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderStyle: =BorderStyle.None
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =3
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                  Children:
+                                    - lblCardRefApprovals:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =20
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =15
+                                          Text: =Coalesce(ThisItem.Title, ThisItem.'External Reference Number', "(no reference yet)")
+                                          Width: =Parent.Width
+                                    - lblCardDocTypeApprovals:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(100, 100, 100, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =20
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =12
+                                          Text: =ThisItem.'Document Type'.Value
+                                          Width: =Parent.Width
+                                    - conCardWbsRowApprovals:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          X: =40
+                                          Y: =40
+                                        Children:
+                                          - lblCardWbsApprovals:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(153, 153, 153, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =20
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                LineHeight: =
+                                                Size: =12
+                                                Text: |-
+                                                  =Concatenate("WBS Number: ", ThisItem.'WBS Number')
+                                                Width: =250
+                                                X: =40
+                                                Y: =40
+                                    - conCardProjectRowApprovals:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =6
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                        Children:
+                                          - lblCardProjectNumberApprovals:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(153, 153, 153, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =20
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                LineHeight: =
+                                                Size: =12
+                                                Text: |-
+                                                  =Concatenate("Project Number: ", ThisItem.'Project Number')
+                                                Width: =250
+                                                X: =40
+                                                Y: =40
+                                          - lblCardModifiedApprovals:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(153, 153, 153, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =20
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                LineHeight: =
+                                                Size: =12
+                                                Text: |-
+                                                  =Concatenate("Last Modified: ", Text(ThisItem.Modified, "dd/mm/yyyy"))
+                                                Width: =250
+                                                X: =40
+                                                Y: =40
+                              - conCardRightApprovals:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderStyle: =BorderStyle.None
+                                    DropShadow: =DropShadow.None
+                                    LayoutAlignItems: =LayoutAlignItems.End
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                  Children:
+                                    - conStatusBadgeApprovals:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          DropShadow: =DropShadow.None
+                                          Fill: |-
+                                            =Switch(
+                                                ThisItem.Status.Value,
+                                                stDraft, RGBA(229, 231, 235, 1),
+                                                stS1, RGBA(253, 230, 138, 1),
+                                                stS2, RGBA(147, 197, 253, 1),
+                                                stFiling, RGBA(221, 214, 254, 1),
+                                                stFilingFailed, RGBA(254, 202, 202, 1),
+                                                stCompleted, RGBA(134, 239, 172, 1),
+                                                "Issued", RGBA(134, 239, 172, 1),
+                                                RGBA(229, 231, 235, 1)  // unknown status
+                                            )
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingBottom: =4
+                                          PaddingLeft: =10
+                                          PaddingRight: =10
+                                          PaddingTop: =4
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                        Children:
+                                          - lblStatusBadgeApprovals:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: |-
+                                                  =Switch(
+                                                      ThisItem.Status.Value,
+                                                      stDraft, RGBA(107, 114, 128, 1),
+                                                      stS1, RGBA(217, 119, 6, 1),
+                                                      stS2, RGBA(37, 99, 235, 1),
+                                                      stFiling, RGBA(124, 58, 237, 1),
+                                                      stFilingFailed, RGBA(220, 38, 38, 1),
+                                                      stCompleted, RGBA(22, 163, 74, 1),
+                                                      "Issued", RGBA(22, 163, 74, 1),
+                                                      RGBA(107, 114, 128, 1)  // unknown status
+                                                  )
+                                                BorderThickness: =1
+                                                Color: |-
+                                                  =Switch(
+                                                      ThisItem.Status.Value,
+                                                      stDraft, RGBA(55, 65, 81, 1),
+                                                      stS1, RGBA(146, 64, 14, 1),
+                                                      stS2, RGBA(30, 58, 138, 1),
+                                                      stFiling, RGBA(76, 29, 149, 1),
+                                                      stFilingFailed, RGBA(127, 29, 29, 1),
+                                                      stCompleted, RGBA(20, 83, 45, 1),
+                                                      "Issued", RGBA(20, 83, 45, 1),
+                                                      RGBA(55, 65, 81, 1)  // unknown status
+                                                  )
+                                                Fill: |-
+                                                  =Switch(
+                                                      ThisItem.Status.Value,
+                                                      stDraft, RGBA(229, 231, 235, 1),
+                                                      stS1, RGBA(253, 230, 138, 1),
+                                                      stS2, RGBA(147, 197, 253, 1),
+                                                      stFiling, RGBA(221, 214, 254, 1),
+                                                      stFilingFailed, RGBA(254, 202, 202, 1),
+                                                      stCompleted, RGBA(134, 239, 172, 1),
+                                                      "Issued", RGBA(134, 239, 172, 1),
+                                                      RGBA(229, 231, 235, 1)  // unknown status
+                                                  )
+                                                BorderStyle: =BorderStyle.Solid
+                                                FillPortions: =1
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Bold
+                                                Height: |
+                                                  =20
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                Size: =11
+                                                Text: =Upper(ThisItem.Status.Value)
+                                    - conCardSectionHeadApprovals:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =10
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingBottom: =4
+                                          PaddingLeft: =10
+                                          PaddingRight: =10
+                                          PaddingTop: =4
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          X: =40
+                                          Y: =40
+                                        Children:
+                                          - lblCardSectionHeadApprovals:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(153, 153, 153, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =20
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                LineHeight: =
+                                                Size: =12
+                                                Text: |-
+                                                  =Concatenate("Section Head: ", ThisItem.'Signer 1'.DisplayName)
+                                                Width: =250
+                                                X: =40
+                                                Y: =40
+                                    - conCardBranchHeadApprovals:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =10
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingBottom: =4
+                                          PaddingLeft: =10
+                                          PaddingRight: =10
+                                          PaddingTop: =4
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          X: =40
+                                          Y: =40
+                                        Children:
+                                          - lblCardBranchHeadApprovals:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(153, 153, 153, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =20
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                LineHeight: =
+                                                Size: =12
+                                                Text: |-
+                                                  =Concatenate("Branch Head: ", ThisItem.'Signer 2'.DisplayName)
+                                                Width: =250
+                                                X: =40
+                                                Y: =40
+                        - btnCardTapApprovals:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              AutoDisableOnSelect: =false
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(255, 255, 255, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Segoe UI'
+                              Height: =Parent.Height
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(236, 236, 236, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0.05)
+                              OnSelect: |-
+                                =Set(varSelectedRequest, LookUp(handoverRequests, ID = ThisItem.ID));
+                                // Branch Head screen when it is the Branch Head's turn (or they are only Signer 2),
+                                // otherwise Section Head screen. Approve/Reject recheck identity and status on click.
+                                If(
+                                    (ThisItem.Status.Value = stS2 && Lower(ThisItem.'Signer 2'.Email) in varMyIds) ||
+                                    !(Lower(ThisItem.'Signer 1'.Email) in varMyIds),
+                                    Navigate(scrBranchHead, ScreenTransition.Fade),
+                                    Navigate(scrSectionHead, ScreenTransition.Fade)
+                                )
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Text: =""
+                              Width: =Parent.Width
+      - conHeaderApprovals:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderStyle: =BorderStyle.None
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =72
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+            PaddingLeft: =32
+            PaddingRight: =32
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - btnBackApprovals:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(0, 120, 212, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Font: =Font.'Segoe UI'
+                  Height: =36
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(16, 110, 190, 1)
+                  HoverFill: =RGBA(229, 243, 255, 1)
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: =Navigate(scrLanding, ScreenTransition.Fade)
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(0, 69, 120, 1)
+                  PressedFill: =RGBA(204, 228, 247, 1)
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Text: ="← Back"
+                  Width: =90
+            - lblTitleApprovals:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =60
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =6
+                  Size: =24.27
+                  Text: ="My Approvals"
+                  Width: =300
+      - lblDebugApprovals:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(50, 49, 48, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Height: =60
+            Text: |-
+              ="VarApprovalMode: " & varApprovalMode & Char(13) & "varSelectedRequest: " & varSelectedRequest.Title
+            Width: =246
+            X: =785
+            Y: =16

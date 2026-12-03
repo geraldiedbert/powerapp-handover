@@ -1,0 +1,229 @@
+Screens:
+  scrLanding:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - conBodyLanding:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderStyle: =BorderStyle.None
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height - 92
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =24
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            PaddingBottom: =48
+            PaddingLeft: =32
+            PaddingRight: =32
+            PaddingTop: =48
+            Width: =Parent.Width
+            Y: =92
+          Children:
+            - conLandingCards:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  FillPortions: =0
+                  Height: =400
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =24
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  Width: =Parent.Width - 400
+                  X: =40
+                  Y: =40
+                Children:
+                  - conCardMyRequests:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =lblMyRequestsTitle.Height + lblMyRequestsDesc.Height + 20
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =32
+                        PaddingLeft: =32
+                        PaddingRight: =32
+                        PaddingTop: =32
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Width: =280
+                        X: =40
+                        Y: =40
+                      Children:
+                        - lblMyRequestsTitle:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =50
+                              HoverFill: =RGBA(243, 242, 241, 1)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: =Navigate(scrRequests, ScreenTransition.Fade)
+                              Size: =24.27
+                              Text: ="My Requests"
+                              Width: =Parent.Width-50
+                        - lblMyRequestsDesc:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(153, 153, 153, 1)
+                              Font: =Font.'Segoe UI'
+                              HoverBorderColor: =Self.Fill
+                              HoverColor: =
+                              HoverFill: =
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =15
+                              Text: ="View and submit handover certificate requests"
+                              Width: =Parent.Width-50
+                  - conCardMyApprovals:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(varIsApprover, (lblMyApprovalsTitle.Height + lblMyApprovalsDesc.Height + 20), 0)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        PaddingBottom: =32
+                        PaddingLeft: =32
+                        PaddingRight: =32
+                        PaddingTop: =32
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Visible: =varIsApprover
+                        Width: =280
+                        X: =40
+                        Y: =40
+                      Children:
+                        - lblMyApprovalsTitle:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =50
+                              HoverFill: =RGBA(243, 242, 241, 1)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: =Navigate(scrApprovals, ScreenTransition.Fade)
+                              Size: =24.27
+                              Text: ="My Approvals"
+                              Width: =Parent.Width-50
+                        - lblMyApprovalsDesc:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(153, 153, 153, 1)
+                              Font: =Font.'Segoe UI'
+                              HoverBorderColor: =
+                              HoverColor: =
+                              HoverFill: =
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =15
+                              Text: ="Review and action requests awaiting your approval"
+                              Width: =Parent.Width-50
+      - conHeaderLanding:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =92
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+            PaddingLeft: =32
+            PaddingRight: =32
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - lblAppTitle:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =90
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =32
+                  Text: ="Document Approval System (Beta)"
+                  Width: =675
+                  X: =40
+                  Y: =40
+            - lblWelcome:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(153, 153, 153, 1)
+                  FillPortions: =1
+                  Font: =Font.'Segoe UI'
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =15
+                  Text: ="Welcome, " & varCurrentUser.displayName
+                  Width: =500
+      - lblDebugLanding:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(50, 49, 48, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Height: =60
+            Text: |-
+              ="VarApprovalMode: " & varApprovalMode & Char(13) & "varSelectedRequest: " & varSelectedRequest.Title
+            Width: =246
+            X: =785
+            Y: =16

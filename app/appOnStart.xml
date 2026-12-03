@@ -1,0 +1,26 @@
+Set(varCurrentUser, Office365Users.MyProfileV2());
+
+// MP1 = Branch Head, MP3 = Section Head (see commteam-members.Seniority)
+Set(varIsApprover,
+    !IsEmpty(
+        Filter('commteam-members',
+            Email = varCurrentUser.mail &&
+            (Seniority = "MP1" || Seniority = "MP3")
+        )
+    )
+);
+
+// Legacy: only scrRequestEdit still reads this; nothing sets it to true any more.
+Set(varApprovalMode, false);
+Set(varSelectedRequest, Blank());
+Set(varPDFUrl, "");
+Set(varMyIds, [Lower(User().Email), Lower(varCurrentUser.mail), Lower(varCurrentUser.userPrincipalName)]);
+
+// Status constants. Must match the handoverRequests.Status choices exactly.
+// Signer 1 column = Section Head (stS1), Signer 2 column = Branch Head (stS2)
+Set(stDraft,        "Drafting");
+Set(stS1,           "Awaiting Section Head");
+Set(stS2,           "Awaiting Branch Head");
+Set(stFiling,       "Filing Documents");    // planned: add to SharePoint choices before use
+Set(stFilingFailed, "Filing Failed");       // planned: add to SharePoint choices before use
+Set(stCompleted,    "Sent & Completed");    // planned: add to SharePoint choices before use

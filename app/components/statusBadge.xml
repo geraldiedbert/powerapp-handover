@@ -1,0 +1,89 @@
+# COMPONENT TEMPLATE: status pill for a gallery row
+# Used by: galRequests (scrRequests), galApprovals (scrApprovals)
+# Before pasting into Studio: find-and-replace __TAG__ with the screen tag
+# (Requests, Approvals, Edit, SH, BH ...) so every control name stays unique in the app.
+# Must sit inside a gallery template (uses ThisItem.Status). Colours: style.md.
+# Paste with right-click > "Paste code" on the parent container (or the screen).
+- conStatusBadge__TAG__:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      BorderStyle: =BorderStyle.None
+      DropShadow: =DropShadow.None
+      Fill: |-
+        =Switch(
+            ThisItem.Status.Value,
+            stDraft, RGBA(229, 231, 235, 1),
+            stS1, RGBA(253, 230, 138, 1),
+            stS2, RGBA(147, 197, 253, 1),
+            stFiling, RGBA(221, 214, 254, 1),
+            stFilingFailed, RGBA(254, 202, 202, 1),
+            stCompleted, RGBA(134, 239, 172, 1),
+            "Issued", RGBA(134, 239, 172, 1),
+            RGBA(229, 231, 235, 1)  // unknown status
+        )
+      LayoutAlignItems: =LayoutAlignItems.Center
+      LayoutDirection: =LayoutDirection.Horizontal
+      LayoutJustifyContent: =LayoutJustifyContent.Center
+      LayoutMinHeight: =16
+      LayoutMinWidth: =16
+      PaddingBottom: =4
+      PaddingLeft: =10
+      PaddingRight: =10
+      PaddingTop: =4
+      RadiusBottomLeft: =12
+      RadiusBottomRight: =12
+      RadiusTopLeft: =12
+      RadiusTopRight: =12
+    Children:
+      - lblStatusBadge__TAG__:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: |-
+              =Switch(
+                  ThisItem.Status.Value,
+                  stDraft, RGBA(107, 114, 128, 1),
+                  stS1, RGBA(217, 119, 6, 1),
+                  stS2, RGBA(37, 99, 235, 1),
+                  stFiling, RGBA(124, 58, 237, 1),
+                  stFilingFailed, RGBA(220, 38, 38, 1),
+                  stCompleted, RGBA(22, 163, 74, 1),
+                  "Issued", RGBA(22, 163, 74, 1),
+                  RGBA(107, 114, 128, 1)  // unknown status
+              )
+            BorderThickness: =1
+            Color: |-
+              =Switch(
+                  ThisItem.Status.Value,
+                  stDraft, RGBA(55, 65, 81, 1),
+                  stS1, RGBA(146, 64, 14, 1),
+                  stS2, RGBA(30, 58, 138, 1),
+                  stFiling, RGBA(76, 29, 149, 1),
+                  stFilingFailed, RGBA(127, 29, 29, 1),
+                  stCompleted, RGBA(20, 83, 45, 1),
+                  "Issued", RGBA(20, 83, 45, 1),
+                  RGBA(55, 65, 81, 1)  // unknown status
+              )
+            Fill: |-
+              =Switch(
+                  ThisItem.Status.Value,
+                  stDraft, RGBA(229, 231, 235, 1),
+                  stS1, RGBA(253, 230, 138, 1),
+                  stS2, RGBA(147, 197, 253, 1),
+                  stFiling, RGBA(221, 214, 254, 1),
+                  stFilingFailed, RGBA(254, 202, 202, 1),
+                  stCompleted, RGBA(134, 239, 172, 1),
+                  "Issued", RGBA(134, 239, 172, 1),
+                  RGBA(229, 231, 235, 1)  // unknown status
+              )
+            BorderStyle: =BorderStyle.Solid
+            FillPortions: =1
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: |
+              =20
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            Size: =11
+            Text: =Upper(ThisItem.Status.Value)

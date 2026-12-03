@@ -1,0 +1,217 @@
+# COMPONENT TEMPLATE: read-only Documents card (OHC + CHC links)
+# Used by: scrSectionHead, scrBranchHead (scrRequestEdit has its own editable version with attCHC)
+# Before pasting into Studio: find-and-replace __TAG__ with the screen tag
+# (Requests, Approvals, Edit, SH, BH ...) so every control name stays unique in the app.
+# Paste with right-click > "Paste code" on the parent container (or the screen).
+- conCardDocuments__TAG__:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      BorderColor: =RGBA(204, 204, 204, 1)
+      BorderStyle: =BorderStyle.Solid
+      BorderThickness: =5
+      DropShadow: =DropShadow.None
+      Fill: =RGBA(255, 255, 255, 1)
+      FillPortions: =0
+      Height: =conCardHeaderDocuments__TAG__.Height + conChipOHC__TAG__.Height + rectDividerDocuments__TAG__.Height + conChipCHC__TAG__.Height + 48 + 40
+      LayoutDirection: =LayoutDirection.Vertical
+      LayoutGap: =16
+      LayoutMinHeight: =16
+      LayoutMinWidth: =16
+      PaddingBottom: =20
+      PaddingLeft: =24
+      PaddingRight: =24
+      PaddingTop: =20
+      Width: =Parent.Width
+    Children:
+      - conCardHeaderDocuments__TAG__:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderStyle: =BorderStyle.None
+            DropShadow: =DropShadow.None
+            FillPortions: =0
+            Height: =24
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            Width: =Parent.Width
+          Children:
+            - iconDocuments__TAG__:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(50, 49, 48, 1)
+                  FocusedBorderThickness: =0
+                  Height: =20
+                  HoverColor: =RGBA(50, 49, 48, 1)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Icon: =Icon.Folder
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PressedColor: =RGBA(50, 49, 48, 1)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Width: =20
+            - lblCardTitleDocuments__TAG__:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(50, 49, 48, 1)
+                  FillPortions: =1
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =24
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =15
+                  Text: ="Documents"
+      - conChipOHC__TAG__:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =RGBA(204, 204, 204, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(245, 245, 245, 1)
+            FillPortions: =0
+            Height: =44
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =10
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingLeft: =12
+            PaddingRight: =12
+            Width: =Parent.Width
+          Children:
+            - iconOHC__TAG__:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(0, 120, 212, 1)
+                  FocusedBorderThickness: =0
+                  Height: =20
+                  HoverColor: =RGBA(0, 120, 212, 1)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Icon: =Icon.DocumentWithContent
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PressedColor: =RGBA(0, 120, 212, 1)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Width: =20
+            - lblOHCName__TAG__:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(50, 49, 48, 1)
+                  FillPortions: =1
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =12
+                  Text: ="Operation Handover Cert"
+            - lblOHCLink__TAG__:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =If(IsBlank(varSelectedRequest.'Operation Handover Cert URL'), RGBA(160, 160, 160, 1), RGBA(0, 120, 212, 1))
+                  Font: =Font.'Segoe UI'
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: |-
+                    =If(
+                        !IsBlank(varSelectedRequest.'Operation Handover Cert URL'),
+                        Launch(varSelectedRequest.'Operation Handover Cert URL'),
+                        Notify("No OHC PDF is available.", NotificationType.Warning)
+                    )
+                  Size: =12
+                  Text: =If(IsBlank(varSelectedRequest.'Operation Handover Cert URL'), "Not available", "Open ↗")
+                  Tooltip: =varSelectedRequest.'Operation Handover Cert URL'
+                  Width: =100
+      - rectDividerDocuments__TAG__:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            Fill: =RGBA(220, 220, 220, 1)
+            FocusedBorderThickness: =0
+            Height: =1
+            LayoutMinHeight: =1
+            LayoutMinWidth: =16
+            Width: =Parent.Width
+      - conChipCHC__TAG__:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =RGBA(204, 204, 204, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(245, 245, 245, 1)
+            FillPortions: =0
+            Height: =44
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =10
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            PaddingLeft: =12
+            PaddingRight: =12
+            Width: =Parent.Width
+          Children:
+            - iconCHC__TAG__:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(0, 120, 212, 1)
+                  FocusedBorderThickness: =0
+                  Height: =20
+                  HoverColor: =RGBA(0, 120, 212, 1)
+                  HoverFill: =RGBA(0, 0, 0, 0)
+                  Icon: =Icon.DocumentWithContent
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PressedColor: =RGBA(0, 120, 212, 1)
+                  PressedFill: =RGBA(0, 0, 0, 0)
+                  Width: =20
+            - lblCHCName__TAG__:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(50, 49, 48, 1)
+                  FillPortions: =1
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Size: =12
+                  Text: ="Construction Handover Cert"
+            - lblCHCLink__TAG__:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =If(IsBlank(varSelectedRequest.'Construction Handover Certificate URL'), RGBA(160, 160, 160, 1), RGBA(0, 120, 212, 1))
+                  Font: =Font.'Segoe UI'
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: |-
+                    =If(
+                        !IsBlank(varSelectedRequest.'Construction Handover Certificate URL'),
+                        Launch(varSelectedRequest.'Construction Handover Certificate URL'),
+                        Notify("No Construction Handover Certificate is available.", NotificationType.Warning)
+                    )
+                  Size: =12
+                  Text: =If(IsBlank(varSelectedRequest.'Construction Handover Certificate URL'), "Not available", "Open ↗")
+                  Tooltip: =varSelectedRequest.'Construction Handover Certificate URL'
+                  Width: =100

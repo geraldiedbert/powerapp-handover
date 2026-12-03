@@ -1,0 +1,2330 @@
+Screens:
+  scrRequestEdit:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: =Reset(attCHC)
+    Children:
+      - rectHeaderDividerEdit:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            DisabledFill: =RGBA(161, 159, 157, 1)
+            Fill: =RGBA(220, 220, 220, 1)
+            FocusedBorderThickness: =0
+            Height: =2
+            HoverFill: =RGBA(0, 120, 212, 1)
+            PressedFill: =RGBA(0, 120, 212, 1)
+            Width: =Parent.Width
+            Y: =72
+      - conBodyEdit:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height-72
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =24
+            PaddingBottom: =24
+            PaddingLeft: =32
+            PaddingRight: =32
+            PaddingTop: =24
+            Width: =Parent.Width
+            Y: =72
+          Children:
+            - conLeftScrollEdit:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  DropShadow: =DropShadow.None
+                  FillPortions: =6
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =16
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  Width: =0
+                Children:
+                  - conCardApprovalChain:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        BorderThickness: =5
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =486
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =16
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =20
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =20
+                        Width: =Parent.Width
+                        X: =40
+                        Y: =40
+                      Children:
+                        - conCardHeaderApproval:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - iconApprovalChain:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =0
+                                    Height: =20
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.People
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(50, 49, 48, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =20
+                              - lblCardTitleApproval:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =20
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =15
+                                    Text: ="Approval Chain"
+                                    Width: =0
+                        - conFieldSectionHead:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =120
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width-48
+                            Children:
+                              - lblSectionHead:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: ="Section Head (Signer 1) *"
+                                    Width: =Parent.Width
+                              - cmbSectionHead:
+                                  Control: Classic/ComboBox@2.4.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderColor: =RGBA(204, 204, 204, 1)
+                                    ChevronBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                                    ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                                    ChevronFill: =RGBA(50, 49, 48, 1)
+                                    ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DefaultSelectedItems: |-
+                                      =Filter(
+                                          'commteam-members',
+                                          !IsBlank(varSelectedRequest) &&
+                                          Email = varSelectedRequest.'Signer 1'.Email
+                                      )
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    DisplayFields: =["{Name}"]
+                                    DisplayMode: |-
+                                      =If(
+                                          !varApprovalMode &&
+                                          (
+                                              IsBlank(varSelectedRequest) ||
+                                              (
+                                                  varSelectedRequest.Status.Value = stDraft &&
+                                                  Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                              )
+                                          ),
+                                          DisplayMode.Edit,
+                                          DisplayMode.View
+                                      )
+                                    Fill: =RGBA(245, 245, 245, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =36
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(245, 245, 245, 1)
+                                    InputTextPlaceholder: ="Select from..."
+                                    IsSearchable: =false
+                                    Items: =Filter('commteam-members', Seniority = "MP3")
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 120, 212, 1)
+                                    SearchFields: =["{Name}"]
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =RGBA(0, 120, 212, 1)
+                                    Width: =Parent.Width-20
+                              - lblSectionHeadCaption:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(153, 153, 153, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =20
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =11
+                                    Text: ="MP3 — first to sign off"
+                                    Width: =Parent.Width
+                        - conFieldBranchHead:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =120
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width-48
+                            Children:
+                              - lblBranchHead:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: ="Branch Head (Signer 2) *"
+                                    Width: =Parent.Width
+                              - cmbBranchHead:
+                                  Control: Classic/ComboBox@2.4.0
+                                  Properties:
+                                    AccessibleLabel: ="Branch Head"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderColor: =RGBA(204, 204, 204, 1)
+                                    ChevronBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                                    ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                                    ChevronFill: =RGBA(50, 49, 48, 1)
+                                    ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DefaultSelectedItems: |-
+                                      =Filter(
+                                          'commteam-members',
+                                          !IsBlank(varSelectedRequest) &&
+                                          Email = varSelectedRequest.'Signer 2'.Email
+                                      )
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    DisplayFields: =["{Name}"]
+                                    DisplayMode: |-
+                                      =If(
+                                          !varApprovalMode &&
+                                          (
+                                              IsBlank(varSelectedRequest) ||
+                                              (
+                                                  varSelectedRequest.Status.Value = stDraft &&
+                                                  Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                              )
+                                          ),
+                                          DisplayMode.Edit,
+                                          DisplayMode.View
+                                      )
+                                    Fill: =RGBA(245, 245, 245, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =36
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(245, 245, 245, 1)
+                                    InputTextPlaceholder: ="Select from..."
+                                    IsSearchable: =false
+                                    Items: =Filter('commteam-members', Seniority = "MP1")
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 120, 212, 1)
+                                    SearchFields: =["{Name}"]
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =RGBA(0, 120, 212, 1)
+                                    Width: =Parent.Width-20
+                              - lblBranchHeadCaption:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(153, 153, 153, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =20
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =11
+                                    Text: ="MP1 — final sign off"
+                                    Width: =Parent.Width
+                        - conFieldRecipient:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =120
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width-48
+                            Children:
+                              - lblRecipient:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: ="Document Recipient *"
+                                    Width: =Parent.Width
+                              - cmbRecipient:
+                                  Control: Classic/ComboBox@2.4.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderColor: =RGBA(204, 204, 204, 1)
+                                    ChevronBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                                    ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                                    ChevronFill: =RGBA(50, 49, 48, 1)
+                                    ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DefaultSelectedItems: |-
+                                      =Filter(
+                                          'commteam-members',
+                                          !IsBlank(varSelectedRequest) &&
+                                          Email = varSelectedRequest.'Document Recipient'.Email
+                                      )
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    DisplayFields: =["{Name}"]
+                                    DisplayMode: |-
+                                      =If(
+                                          !varApprovalMode &&
+                                          (
+                                              IsBlank(varSelectedRequest) ||
+                                              (
+                                                  varSelectedRequest.Status.Value = stDraft &&
+                                                  Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                              )
+                                          ),
+                                          DisplayMode.Edit,
+                                          DisplayMode.View
+                                      )
+                                    Fill: =RGBA(245, 245, 245, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =36
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(245, 245, 245, 1)
+                                    InputTextPlaceholder: ="Select from..."
+                                    IsSearchable: =false
+                                    Items: =Filter('commteam-members', Seniority = "MP1")  // TODO - final recipient filters
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 120, 212, 1)
+                                    SearchFields: =["{Name}"]
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =RGBA(0, 120, 212, 1)
+                                    Width: =Parent.Width-20
+                              - lblRecipientCaption:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(153, 153, 153, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =20
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =11
+                                    Text: ="The completed document will be addressed to this person"
+                                    Width: =Parent.Width
+                  - conCardProjectDetails:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        BorderThickness: =5
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =590
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =16
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =20
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =20
+                        Width: =Parent.Width
+                      Children:
+                        - conCardHeaderProject:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - iconProjectDetails:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =0
+                                    Height: =20
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.OfficeBuilding
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(50, 49, 48, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =20
+                              - lblCardTitleProject:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =15
+                                    Text: ="Project Details"
+                        - conFieldExternalRef:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =120
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - lblExternalRef:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: ="External Reference *"
+                                    Width: =Parent.Width
+                              - txtExternalRef:
+                                  Control: Classic/TextInput@2.3.2
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderColor: =RGBA(204, 204, 204, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Default: =If(IsBlank(varSelectedRequest), "", varSelectedRequest.'External Reference Number')
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    DisplayMode: |-
+                                      =If(
+                                          !varApprovalMode &&
+                                          (
+                                              IsBlank(varSelectedRequest) ||
+                                              (
+                                                  varSelectedRequest.Status.Value = stDraft &&
+                                                  Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                              )
+                                          ),
+                                          DisplayMode.Edit,
+                                          DisplayMode.View
+                                      )
+                                    Font: =Font.'Segoe UI'
+                                    Height: =36
+                                    HintText: ="TD/M31138/2025-01/PM-WE/LW/IY/MC/C0-117644/01"
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(255, 255, 255, 1)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =RGBA(0, 120, 212, 1)
+                                    PressedColor: =RGBA(50, 49, 48, 1)
+                                    PressedFill: =RGBA(255, 255, 255, 1)
+                                    Width: =Parent.Width-20
+                              - lblExternalRefCaption:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(153, 153, 153, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =20
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =11
+                                    Text: ="Construction Handover Certificate reference number"
+                                    Width: =Parent.Width
+                        - conRowProjectScada:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =120
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =16
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - conFieldProjectNumber:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderStyle: =BorderStyle.None
+                                    DropShadow: =DropShadow.None
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                  Children:
+                                    - lblProjectNumber:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Text: ="Project Number *"
+                                          Width: =Parent.Width
+                                    - conProjectNumberInput:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =36
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =8
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingBottom: =8
+                                          PaddingLeft: =8
+                                          PaddingRight: =8
+                                          PaddingTop: =8
+                                          Width: =Parent.Width-20
+                                        Children:
+                                          - drpProjectDesignation:
+                                              Control: Classic/DropDown@2.3.1
+                                              Properties:
+                                                BorderColor: =RGBA(245, 245, 245, 1)
+                                                ChevronBackground: =RGBA(245, 245, 245, 1)
+                                                ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                                                ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                                                ChevronFill: =RGBA(50, 49, 48, 1)
+                                                ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                                ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                Default: =If(IsBlank(varSelectedRequest), "C0", varSelectedRequest.'Project Designation')
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                DisabledFill: =RGBA(242, 242, 241, 0)
+                                                DisplayMode: |-
+                                                  =If(
+                                                      !varApprovalMode &&
+                                                      (
+                                                          IsBlank(varSelectedRequest) ||
+                                                          (
+                                                              varSelectedRequest.Status.Value = stDraft &&
+                                                              Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                                          )
+                                                      ),
+                                                      DisplayMode.Edit,
+                                                      DisplayMode.View
+                                                  )
+                                                Fill: =RGBA(245, 245, 245, 1)
+                                                Font: =Font.'Segoe UI'
+                                                HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                                HoverColor: =RGBA(50, 49, 48, 1)
+                                                HoverFill: =RGBA(245, 245, 245, 1)
+                                                Items: =["C0", "C1", "C2", "OW"]
+                                                Items.Value: =Value
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =5
+                                                PaddingLeft: =12
+                                                PaddingRight: =5
+                                                PaddingTop: =5
+                                                PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                                PressedColor: =RGBA(255, 255, 255, 1)
+                                                PressedFill: =RGBA(0, 120, 212, 1)
+                                                SelectionColor: =RGBA(50, 49, 48, 1)
+                                                SelectionFill: =RGBA(0, 120, 212, 1)
+                                                Width: =80
+                                          - txtProjectNumber:
+                                              Control: Classic/TextInput@2.3.2
+                                              Properties:
+                                                BorderColor: =RGBA(204, 204, 204, 1)
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                Default: =If(IsBlank(varSelectedRequest), "", varSelectedRequest.'Project Number')
+                                                DisabledBorderColor: =RGBA(204, 204, 204, 1)
+                                                DisabledColor: =RGBA(50, 49, 48, 1)
+                                                DisabledFill: =RGBA(255, 255, 255, 1)
+                                                DisplayMode: |-
+                                                  =If(
+                                                      !varApprovalMode &&
+                                                      (
+                                                          IsBlank(varSelectedRequest) ||
+                                                          (
+                                                              varSelectedRequest.Status.Value = stDraft &&
+                                                              Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                                          )
+                                                      ),
+                                                      DisplayMode.Edit,
+                                                      DisplayMode.View
+                                                  )
+                                                FillPortions: =1
+                                                Font: =Font.'Segoe UI'
+                                                HintText: ="117645"
+                                                HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                                HoverColor: =RGBA(50, 49, 48, 1)
+                                                HoverFill: =RGBA(255, 255, 255, 1)
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingLeft: =10
+                                                PressedBorderColor: =RGBA(0, 120, 212, 1)
+                                                PressedColor: =RGBA(50, 49, 48, 1)
+                                                PressedFill: =RGBA(255, 255, 255, 1)
+                                                Width: =Parent.Width-20
+                                                X: =40
+                                                Y: =40
+                                    - lblProjectNumberCaption:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(153, 153, 153, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =20
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="C0 for new substations, C1/C2 for existing"
+                                          Width: =Parent.Width
+                                          X: =40
+                                          Y: =40
+                              - conFieldScadaCode:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderStyle: =BorderStyle.None
+                                    DropShadow: =DropShadow.None
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                  Children:
+                                    - lblScadaCode:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Text: ="SCADA Code"
+                                          Width: =Parent.Width
+                                    - txtScadaCode:
+                                        Control: Classic/TextInput@2.3.2
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BorderColor: =RGBA(204, 204, 204, 1)
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Default: =If(IsBlank(varSelectedRequest), "", varSelectedRequest.'Substation SCADA Code')
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          DisplayMode: |-
+                                            =If(
+                                                !varApprovalMode &&
+                                                (
+                                                    IsBlank(varSelectedRequest) ||
+                                                    (
+                                                        varSelectedRequest.Status.Value = stDraft &&
+                                                        Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                                    )
+                                                ),
+                                                DisplayMode.Edit,
+                                                DisplayMode.View
+                                            )
+                                          Font: =Font.'Segoe UI'
+                                          Height: =36
+                                          HintText: ="SCR, APA, etc."
+                                          HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                          HoverColor: =RGBA(50, 49, 48, 1)
+                                          HoverFill: =RGBA(255, 255, 255, 1)
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingLeft: =10
+                                          PressedBorderColor: =RGBA(0, 120, 212, 1)
+                                          PressedColor: =RGBA(50, 49, 48, 1)
+                                          PressedFill: =RGBA(255, 255, 255, 1)
+                                          Width: =Parent.Width-20
+                        - conRowRegionWBS:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =16
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - conFieldRegion:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderStyle: =BorderStyle.None
+                                    DropShadow: =DropShadow.None
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Width: =Parent.Width
+                                  Children:
+                                    - lblRegion:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Text: ="Region *"
+                                          Width: =Parent.Width
+                                    - drpRegion:
+                                        Control: Classic/DropDown@2.3.1
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BorderColor: =RGBA(204, 204, 204, 1)
+                                          ChevronBackground: =RGBA(245, 245, 245, 1)
+                                          ChevronFill: =RGBA(50, 49, 48, 1)
+                                          ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                          ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Default: =If(IsBlank(varSelectedRequest), "Select description", varSelectedRequest.Region.Value)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          DisplayMode: |-
+                                            =If(
+                                                !varApprovalMode &&
+                                                (
+                                                    IsBlank(varSelectedRequest) ||
+                                                    (
+                                                        varSelectedRequest.Status.Value = stDraft &&
+                                                        Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                                    )
+                                                ),
+                                                DisplayMode.Edit,
+                                                DisplayMode.View
+                                            )
+                                          Fill: =RGBA(245, 245, 245, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =36
+                                          HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                          HoverColor: =RGBA(50, 49, 48, 1)
+                                          HoverFill: =RGBA(245, 245, 245, 1)
+                                          Items: =Choices(handoverRequests.Region)
+                                          Items.Value: =Value
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingBottom: =5
+                                          PaddingRight: =5
+                                          PaddingTop: =5
+                                          PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                          PressedColor: =RGBA(255, 255, 255, 1)
+                                          PressedFill: =RGBA(0, 120, 212, 1)
+                                          SelectionColor: =RGBA(50, 49, 48, 1)
+                                          SelectionFill: =RGBA(0, 120, 212, 1)
+                                          Width: =Parent.Width-20
+                              - conFieldWBS:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderStyle: =BorderStyle.None
+                                    DropShadow: =DropShadow.None
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                  Children:
+                                    - lblWBS:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Text: ="WBS *"
+                                          Width: =Parent.Width
+                                    - txtWBS:
+                                        Control: Classic/TextInput@2.3.2
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BorderColor: =RGBA(204, 204, 204, 1)
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Default: =If(IsBlank(varSelectedRequest), "", varSelectedRequest.'WBS Number')
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          DisplayMode: |-
+                                            =If(
+                                                !varApprovalMode &&
+                                                (
+                                                    IsBlank(varSelectedRequest) ||
+                                                    (
+                                                        varSelectedRequest.Status.Value = stDraft &&
+                                                        Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                                    )
+                                                ),
+                                                DisplayMode.Edit,
+                                                DisplayMode.View
+                                            )
+                                          Font: =Font.'Segoe UI'
+                                          Height: =36
+                                          HintText: ="459, 425, 452, 445"
+                                          HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                          HoverColor: =RGBA(50, 49, 48, 1)
+                                          HoverFill: =RGBA(255, 255, 255, 1)
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingLeft: =10
+                                          PressedBorderColor: =RGBA(0, 120, 212, 1)
+                                          PressedColor: =RGBA(50, 49, 48, 1)
+                                          PressedFill: =RGBA(255, 255, 255, 1)
+                                          Width: =Parent.Width-20
+                                    - lblWBSCaption:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(153, 153, 153, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =20
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="Written inside the construction handover certificate"
+                                          Width: =Parent.Width
+                        - conFieldRemarks:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - lblRemarks:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: ="Additional Remarks"
+                                    Width: =Parent.Width
+                              - txtRemarks:
+                                  Control: Classic/TextInput@2.3.2
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderColor: =RGBA(204, 204, 204, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Default: =If(IsBlank(varSelectedRequest), "", varSelectedRequest.'Additional Remarks')
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    DisplayMode: |-
+                                      =If(
+                                          !varApprovalMode &&
+                                          (
+                                              IsBlank(varSelectedRequest) ||
+                                              (
+                                                  varSelectedRequest.Status.Value = stDraft &&
+                                                  Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                              )
+                                          ),
+                                          DisplayMode.Edit,
+                                          DisplayMode.View
+                                      )
+                                    Font: =Font.'Segoe UI'
+                                    Height: =36
+                                    HintText: ="Any additional comments"
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(255, 255, 255, 1)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =RGBA(0, 120, 212, 1)
+                                    PressedColor: =RGBA(50, 49, 48, 1)
+                                    PressedFill: =RGBA(255, 255, 255, 1)
+                                    Width: =Parent.Width-20
+                              - lblRemarksCaption:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(153, 153, 153, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =20
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =11
+                                    Text: ="Comments are for internal reference only and will not appear in the generated document"
+                                    Width: =Parent.Width
+                  - conCardGeneralInfo:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        BorderThickness: =5
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =450
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =16
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =20
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =20
+                        Width: =Parent.Width
+                      Children:
+                        - conCardHeaderGeneral:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =20
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - iconGeneralInfo:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =0
+                                    Height: =20
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.DocumentWithContent
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(50, 49, 48, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =20
+                              - lblCardTitleGeneral:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =20
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =15
+                                    Text: ="General Information"
+                        - conFieldInternalRef:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              Height: =0
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - lblInternalRef:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: ="Internal Reference *"
+                                    Width: =Parent.Width
+                              - txtInternalRef:
+                                  Control: Classic/TextInput@2.3.2
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderColor: =RGBA(204, 204, 204, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Default: =If(IsBlank(varSelectedRequest), "", varSelectedRequest.Title)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    DisplayMode: =DisplayMode.View
+                                    Font: =Font.'Segoe UI'
+                                    Height: =36
+                                    HintText: ="Automatically assigned on submit"
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(255, 255, 255, 1)
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =RGBA(0, 120, 212, 1)
+                                    PressedColor: =RGBA(50, 49, 48, 1)
+                                    PressedFill: =RGBA(255, 255, 255, 1)
+                                    Width: =Parent.Width-20
+                              - lblInternalRefCaption:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(153, 153, 153, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =20
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =11
+                                    Text: ="Recorded in the Memo and Handover Registration file"
+                                    Width: =Parent.Width
+                        - conFieldDocType:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - lblDocType:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: ="Document Type *"
+                                    Width: =Parent.Width
+                              - drpDocumentType:
+                                  Control: Classic/DropDown@2.3.1
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderColor: =RGBA(204, 204, 204, 1)
+                                    ChevronBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronFill: =RGBA(50, 49, 48, 1)
+                                    ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Default: =If(IsBlank(varSelectedRequest), "Select description", varSelectedRequest.'Document Type'.Value)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    DisplayMode: |-
+                                      =If(
+                                          !varApprovalMode &&
+                                          (
+                                              IsBlank(varSelectedRequest) ||
+                                              (
+                                                  varSelectedRequest.Status.Value = stDraft &&
+                                                  Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                              )
+                                          ),
+                                          DisplayMode.Edit,
+                                          DisplayMode.View
+                                      )
+                                    Fill: =RGBA(245, 245, 245, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =36
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(245, 245, 245, 1)
+                                    Items: =Choices(handoverRequests.'Document Type')
+                                    Items.Value: =Value
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =5
+                                    PaddingRight: =5
+                                    PaddingTop: =5
+                                    PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 120, 212, 1)
+                                    SelectionColor: =RGBA(50, 49, 48, 1)
+                                    SelectionFill: =RGBA(0, 120, 212, 1)
+                                    Width: =Parent.Width-20
+                              - lblDocumentTypeCaption:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(153, 153, 153, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =20
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =11
+                                    Text: ="Please choose ""Operation Handover Certificate"". Other document types are not yet available"
+                                    Width: =Parent.Width
+                        - conFieldApparatusType:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - lblApparatusType:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Text: ="Apparatus Type"
+                                    Width: =Parent.Width
+                              - drpApparatusType:
+                                  Control: Classic/DropDown@2.3.1
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    BorderColor: =RGBA(204, 204, 204, 1)
+                                    ChevronBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronFill: =RGBA(50, 49, 48, 1)
+                                    ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Default: =If(IsBlank(varSelectedRequest), "Select description", varSelectedRequest.'Apparatus Type'.Value)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    DisplayMode: |-
+                                      =If(
+                                          !varApprovalMode &&
+                                          (
+                                              IsBlank(varSelectedRequest) ||
+                                              (
+                                                  varSelectedRequest.Status.Value = stDraft &&
+                                                  Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                              )
+                                          ),
+                                          DisplayMode.Edit,
+                                          DisplayMode.View
+                                      )
+                                    Fill: =RGBA(245, 245, 245, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =36
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(245, 245, 245, 1)
+                                    Items: =Choices(handoverRequests.'Apparatus Type')
+                                    Items.Value: =Value
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =5
+                                    PaddingRight: =5
+                                    PaddingTop: =5
+                                    PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 120, 212, 1)
+                                    SelectionColor: =RGBA(50, 49, 48, 1)
+                                    SelectionFill: =RGBA(0, 120, 212, 1)
+                                    Width: =Parent.Width-20
+            - conRightStickyEdit:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =3
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  Width: =Parent.Width
+                Children:
+                  - conCardDocuments:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        BorderThickness: =5
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =500
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =16
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =20
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =20
+                        Width: =Parent.Width
+                      Children:
+                        - conCardHeaderDocuments:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =20
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - iconDocuments:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =0
+                                    Height: =20
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.Folder
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(50, 49, 48, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =20
+                              - lblCardTitleDocuments:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =15
+                                    Text: ="Documents"
+                        - conChipOHC:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =RGBA(204, 204, 204, 1)
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(245, 245, 245, 1)
+                              FillPortions: =0
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =10
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =10
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              PaddingTop: =10
+                              Width: =Parent.Width
+                            Children:
+                              - iconOHC:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(0, 120, 212, 1)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =0
+                                    Height: =20
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(0, 120, 212, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.DocumentWithContent
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: |-
+                                      =If(
+                                          !IsBlank(Coalesce(varPDFUrl, varSelectedRequest.'Operation Handover Cert URL')),
+                                          Launch(
+                                              Coalesce(varPDFUrl, varSelectedRequest.'Operation Handover Cert URL')
+                                          ),
+                                          Notify(
+                                              "No OHC PDF is available.",
+                                              NotificationType.Warning
+                                          )
+                                      )
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(0, 120, 212, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =20
+                              - lblOHCName:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =12
+                                    Text: ="Operation Handover Cert"
+                                    Tooltip: =varPDFUrl
+                              - lblOHCLink:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: |-
+                                      =If(
+                                          IsBlank(
+                                              Coalesce(
+                                                  varPDFUrl,
+                                                  varSelectedRequest.'Operation Handover Cert URL'
+                                              )
+                                          ),
+                                          RGBA(180, 180, 180, 1),
+                                          RGBA(0, 120, 212, 1)
+                                      )
+                                    Font: =Font.'Segoe UI'
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: |-
+                                      =If(
+                                          !IsBlank(Coalesce(varPDFUrl, varSelectedRequest.'Operation Handover Cert URL')),
+                                          Launch(
+                                              Coalesce(varPDFUrl, varSelectedRequest.'Operation Handover Cert URL')
+                                          ),
+                                          Notify(
+                                              "No OHC PDF is available.",
+                                              NotificationType.Warning
+                                          )
+                                      )
+                                    Size: =12
+                                    Text: |-
+                                      =If(
+                                          IsBlank(
+                                              Coalesce(
+                                                  varPDFUrl,
+                                                  varSelectedRequest.'Operation Handover Cert URL'
+                                              )
+                                          ),
+                                          "Not generated",
+                                          "Open ↗"
+                                      )
+                                    Tooltip: |-
+                                      =Coalesce(
+                                          varPDFUrl,
+                                          varSelectedRequest.'Operation Handover Cert URL'
+                                      )
+                        - rectDividerDocuments:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Fill: =RGBA(220, 220, 220, 1)
+                              FocusedBorderThickness: =0
+                              Height: =1
+                              LayoutMinHeight: =1
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                        - conChipCHC:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =RGBA(204, 204, 204, 1)
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(245, 245, 245, 1)
+                              FillPortions: =0
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =10
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingBottom: =10
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              PaddingTop: =10
+                              Width: =Parent.Width
+                            Children:
+                              - iconCHC:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(0, 120, 212, 1)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =0
+                                    Height: =20
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(0, 120, 212, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.DocumentWithContent
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(0, 120, 212, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =20
+                              - lblCHCName:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =12
+                                    Text: ="Construction Handover Cert"
+                                    Tooltip: =varSelectedRequest.'Construction Handover Certificate URL'
+                              - conCHCActions:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =5
+                                    PaddingLeft: =5
+                                    PaddingRight: =5
+                                    PaddingTop: =5
+                                  Children:
+                                    - lblCHCLink:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: |-
+                                            =If(
+                                                IsBlank(varSelectedRequest.'Construction Handover Certificate URL'),
+                                                RGBA(160, 160, 160, 1),
+                                                RGBA(0, 120, 212, 1)
+                                            )
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |-
+                                            =If(
+                                                !IsBlank(varSelectedRequest.'Construction Handover Certificate URL'),
+                                                Launch(
+                                                    varSelectedRequest.'Construction Handover Certificate URL'
+                                                ),
+                                                Notify(
+                                                    "No Construction Handover Certificate is available.",
+                                                    NotificationType.Warning
+                                                )
+                                            )
+                                          Size: =12
+                                          Text: |-
+                                            =If(
+                                                IsBlank(varSelectedRequest.'Construction Handover Certificate URL'),
+                                                "No file",
+                                                "Open ↗"
+                                            )
+                                          Tooltip: =varSelectedRequest.'Construction Handover Certificate URL'
+                                          Width: =Parent.Width
+                                          X: =40
+                                          Y: =40
+                                    - attCHC:
+                                        Control: Attachments@2.3.0
+                                        Properties:
+                                          AddAttachmentText: ="Attach PDF"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BorderColor: =
+                                          BorderStyle: =BorderStyle.None
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          DisplayMode: |-
+                                            =If(
+                                                !varApprovalMode &&
+                                                (
+                                                    IsBlank(varSelectedRequest) ||
+                                                    (
+                                                        varSelectedRequest.Status.Value = stDraft &&
+                                                        Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                                    )
+                                                ),
+                                                DisplayMode.Edit,
+                                                DisplayMode.View
+                                            )
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          Height: =80
+                                          HoverColor: =RGBA(50, 49, 48, 1)
+                                          HoverFill: =RGBA(245, 245, 245, 1)
+                                          ItemColor: =RGBA(0, 0, 0, 1)
+                                          ItemFill: =RGBA(0, 120, 212, 1)
+                                          ItemHoverColor: =RGBA(50, 49, 48, 1)
+                                          ItemHoverFill: =RGBA(245, 245, 245, 1)
+                                          LayoutMinHeight: =80
+                                          MaxAttachments: =1
+                                          NoAttachmentsColor: =RGBA(161, 159, 157, 1)
+                                          NoAttachmentsText: ="No file selected"
+                                          PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                                          PaddingRight: =5
+                                          PressedColor: =RGBA(255, 255, 255, 1)
+                                          PressedFill: =RGBA(0, 120, 212, 1)
+                                          Size: =12
+                                          Tooltip: =
+                                          Visible: =Self.DisplayMode = DisplayMode.Edit
+                                          Width: =Parent.Width
+                                          X: =40
+                                          Y: =40
+                  - conCardReviewHistoryEdit:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =5
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =420
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =12
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =20
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =20
+                        Width: =Parent.Width
+                      Children:
+                        - conCardHeaderHistoryEdit:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =24
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Width: =Parent.Width
+                            Children:
+                              - iconHistoryEdit:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FocusedBorderThickness: =0
+                                    Height: =20
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.History
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PressedColor: =RGBA(50, 49, 48, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =20
+                              - lblCardTitleHistoryEdit:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =24
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    Size: =15
+                                    Text: ="Review History"
+                        - lblHistoryEmptyEdit:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(180, 180, 180, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =24
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =12
+                              Text: ="No activity yet"
+                              Visible: =IsEmpty(galReviewHistoryEdit.AllItems)
+                              Width: =Parent.Width
+                        - galReviewHistoryEdit:
+                            Control: Gallery@2.15.0
+                            Variant: Vertical
+                            Properties:
+                              BorderStyle: =BorderStyle.None
+                              FillPortions: =1
+                              Items: |-
+                                =Sort(
+                                    Filter(handoverHistory, RequestID = varSelectedRequest.ID),
+                                    Created,
+                                    SortOrder.Descending
+                                )
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              LoadingSpinner: =LoadingSpinner.Data
+                              TemplatePadding: =0
+                              TemplateSize: =96
+                              Width: =Parent.Width
+                            Children:
+                              - conHistoryRowEdit:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderStyle: =BorderStyle.None
+                                    DropShadow: =DropShadow.None
+                                    Height: =Parent.TemplateHeight
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =4
+                                    PaddingTop: =4
+                                    Width: =Parent.TemplateWidth
+                                  Children:
+                                    - conHistoryMarkerEdit:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =Parent.Height
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Width: =16
+                                        Children:
+                                          - circHistoryDotEdit:
+                                              Control: Circle@2.3.0
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Fill: |-
+                                                  =Switch(
+                                                      ThisItem.Action,
+                                                      "Approved", RGBA(16, 124, 16, 1),
+                                                      "Rejected", RGBA(196, 49, 75, 1),
+                                                      "Submitted", RGBA(0, 120, 212, 1),
+                                                      RGBA(180, 180, 180, 1)
+                                                  )
+                                                Height: =10
+                                                LayoutMinHeight: =10
+                                                LayoutMinWidth: =10
+                                                Width: =10
+                                          - rectHistoryLineEdit:
+                                              Control: Rectangle@2.3.0
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Fill: =RGBA(220, 220, 220, 1)
+                                                FillPortions: =1
+                                                FocusedBorderThickness: =0
+                                                LayoutMinHeight: =1
+                                                LayoutMinWidth: =1
+                                                Visible: =ThisItem.ID <> Last(galReviewHistoryEdit.AllItems).ID
+                                                Width: =1
+                                    - conHistoryTextEdit:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderStyle: =BorderStyle.None
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =1
+                                          Height: =Parent.Height
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =2
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                        Children:
+                                          - lblHistorySummaryEdit:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =22
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                Size: =12
+                                                Text: |-
+                                                  =ThisItem.Action & " by " & ThisItem.ActorName &
+                                                  If(IsBlank(ThisItem.Stage), "", " (" & ThisItem.Stage & ")")
+                                                Width: =Parent.Width
+                                          - lblHistoryDateEdit:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(153, 153, 153, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =18
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                Size: =11
+                                                Text: =Text(ThisItem.Created, "dd/mm/yyyy hh:mm")
+                                                Width: =Parent.Width
+                                          - lblHistoryCommentEdit:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                Color: =RGBA(71, 85, 105, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =40
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                Size: =12
+                                                Text: =ThisItem.Comments
+                                                Tooltip: =ThisItem.Comments
+                                                VerticalAlign: =VerticalAlign.Top
+                                                Visible: =!IsBlank(ThisItem.Comments)
+                                                Width: =Parent.Width
+      - conHeaderEdit:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderStyle: =BorderStyle.None
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =72
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+            PaddingLeft: =32
+            PaddingRight: =32
+            Width: =Parent.Width
+          Children:
+            - btnBackEdit:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  Color: =RGBA(0, 120, 212, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Font: =Font.'Segoe UI'
+                  Height: =36
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(16, 110, 190, 1)
+                  HoverFill: =RGBA(229, 243, 255, 1)
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: =Back()
+                  PressedBorderColor: =RGBA(0, 0, 0, 0)
+                  PressedColor: =RGBA(0, 69, 120, 1)
+                  PressedFill: =RGBA(204, 228, 247, 1)
+                  Text: ="← Back"
+                  Width: =90
+            - conHeaderActionsEdit:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  BorderStyle: =BorderStyle.None
+                  DropShadow: =DropShadow.None
+                  Height: =Parent.Height
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingLeft: =10
+                  Width: =Parent.Width
+                Children:
+                  - btnSaveDraft:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(204, 204, 204, 1)
+                        BorderThickness: =1
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(204, 204, 204, 1)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        DisplayMode: =If(varApprovalMode, DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =RGBA(255, 191, 0, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HoverBorderColor: =RGBA(16, 110, 190, 1)
+                        HoverColor: =RGBA(50, 49, 48, 1)
+                        HoverFill: =RGBA(245, 245, 245, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =With(
+                              {
+                                  _externalRef:     txtExternalRef.Text,
+                                  _projDesignation: drpProjectDesignation.Selected.Value,
+                                  _projNum:         Trim(txtProjectNumber.Text),
+                                  _scada:           txtScadaCode.Text,
+                                  _regionText:      drpRegion.SelectedText,
+                                  _wbs:             txtWBS.Text,
+                                  _remarks:         txtRemarks.Text,
+                                  _docType:         drpDocumentType.Selected.Value,
+                                  _apparatus:       drpApparatusType.Selected.Value,
+
+                                  // Signer 1 = Section Head
+                                  _signer1Name:     cmbSectionHead.Selected.Title,
+                                  _signer1Mail:     cmbSectionHead.Selected.Email,
+
+                                  // Signer 2 = Branch Head
+                                  _signer2Name:     cmbBranchHead.Selected.Title,
+                                  _signer2Mail:     cmbBranchHead.Selected.Email,
+
+                                  // Document Recipient (optional)
+                                  _recipientName:   cmbRecipient.Selected.Title,
+                                  _recipientMail:   cmbRecipient.Selected.Email
+                              },
+
+                              IfError(
+                                  // 1. Create or update the SharePoint record
+                                  Set(
+                                      varSelectedRequest,
+                                      Patch(
+                                          handoverRequests,
+                                          If(
+                                              IsBlank(varSelectedRequest),
+                                              Defaults(handoverRequests),
+                                              varSelectedRequest
+                                          ),
+                                          {
+                                              'External Reference Number': _externalRef,
+                                              'Project Designation': _projDesignation,
+                                              'Project Number': _projNum,
+                                              'Substation SCADA Code': _scada,
+                                              Region: _regionText,
+                                              'WBS Number': _wbs,
+                                              'Additional Remarks': _remarks,
+                                              'Document Type': If(IsBlank(_docType), Blank(), {Value: _docType}),
+                                              'Apparatus Type': If(IsBlank(_apparatus), Blank(), {Value: _apparatus}),
+
+                                              // Section Head
+                                              'Signer 1': If(
+                                                  IsBlank(_signer1Mail),
+                                                  Blank(),
+                                                  {
+                                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                                      Claims: "i:0#.f|membership|" & Lower(_signer1Mail),
+                                                      DisplayName: _signer1Name,
+                                                      Email: _signer1Mail,
+                                                      Department: "",
+                                                      JobTitle: "",
+                                                      Picture: ""
+                                                  }
+                                              ),
+
+                                              // Branch Head
+                                              'Signer 2': If(
+                                                  IsBlank(_signer2Mail),
+                                                  Blank(),
+                                                  {
+                                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                                      Claims: "i:0#.f|membership|" & Lower(_signer2Mail),
+                                                      DisplayName: _signer2Name,
+                                                      Email: _signer2Mail,
+                                                      Department: "",
+                                                      JobTitle: "",
+                                                      Picture: ""
+                                                  }
+                                              ),
+
+                                              // Document Recipient
+                                              'Document Recipient': If(
+                                                  IsBlank(_recipientMail),
+                                                  Blank(),
+                                                  {
+                                                      '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                                      Claims: "i:0#.f|membership|" & Lower(_recipientMail),
+                                                      DisplayName: _recipientName,
+                                                      Email: _recipientMail,
+                                                      Department: "",
+                                                      JobTitle: "",
+                                                      Picture: ""
+                                                  }
+                                              ),
+
+                                              Status: {
+                                                  Value: stDraft
+                                              }
+                                          }
+                                      )
+                                  );
+
+                                  // 2. Reload the saved record
+                                  Set(
+                                      varSelectedRequest,
+                                      LookUp(
+                                          handoverRequests,
+                                          ID = varSelectedRequest.ID
+                                      )
+                                  );
+
+                                  // 3. Success notification
+                                  Notify(
+                                      "Draft saved successfully.",
+                                      NotificationType.Success
+                                  ),
+
+                                  // Error notification
+                                  Notify(
+                                      "Failed to save draft: " & FirstError.Message,
+                                      NotificationType.Error
+                                  )
+                              )
+                          )
+                        PressedBorderColor: =RGBA(0, 120, 212, 1)
+                        PressedColor: =RGBA(50, 49, 48, 1)
+                        PressedFill: =RGBA(229, 243, 255, 1)
+                        Text: ="Save Draft"
+                        Visible: |-
+                          =!varApprovalMode &&
+                              (
+                                  IsBlank(varSelectedRequest) ||
+                                  (
+                                      varSelectedRequest.Status.Value = stDraft &&
+                                      Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                  )
+                              )
+                        Width: =120
+                  - btnSubmit:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(198, 224, 243, 1)
+                        DisplayMode: =If((varApprovalMode = true), DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =RGBA(0, 120, 212, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =With(
+                              {
+                                  _user:            User().FullName,
+                                  _externalRef:     txtExternalRef.Text,
+                                  _projDesignation: drpProjectDesignation.Selected.Value,
+                                  _projNum:         Trim(txtProjectNumber.Text),
+                                  _scada:           txtScadaCode.Text,
+                                  _regionText:      drpRegion.SelectedText,
+                                  _regionValue:     drpRegion.Selected.Value,
+                                  _wbs:             txtWBS.Text,
+                                  _remarks:         If(
+                                                        IsBlank(Trim(txtRemarks.Text)),
+                                                        "N/A",
+                                                        txtRemarks.Text
+                                                    ),
+                                  _apparatus:       drpApparatusType.Selected.Value,
+                                  _docType:         drpDocumentType.Selected.Value,
+
+                                  // Signer 1 = Section Head
+                                  _signer1Name:     cmbSectionHead.Selected.Title,
+                                  _signer1Mail:     cmbSectionHead.Selected.Email,
+
+                                  // Signer 2 = Branch Head
+                                  _signer2Name:     cmbBranchHead.Selected.Title,
+                                  _signer2Mail:     cmbBranchHead.Selected.Email,
+
+                                  // Document Recipient (optional)
+                                  _recipientName:   cmbRecipient.Selected.Title,
+                                  _recipientMail:   cmbRecipient.Selected.Email
+                              },
+
+                              With(
+                                  {
+                                      _projCombined: _projDesignation & "-" & _projNum
+                                  },
+
+                                  If(
+                                      IsBlank(varSelectedRequest),
+
+                                      Notify(
+                                          "Please click Save Draft before submitting.",
+                                          NotificationType.Error
+                                      ),
+
+                                      IsBlank(Trim(_externalRef)) ||
+                                      IsBlank(_projDesignation) ||
+                                      IsBlank(_projNum) ||
+                                      IsBlank(_apparatus) ||
+                                      IsBlank(_regionValue) ||
+                                      IsBlank(Trim(_scada)) ||
+                                      IsBlank(Trim(_wbs)) ||
+                                      IsBlank(_signer1Mail) ||
+                                      IsBlank(_signer2Mail),
+
+                                      Notify(
+                                          "Please complete all required fields before submitting: " &
+                                          "External Reference, Project Designation, Project Number, " &
+                                          "Apparatus Type, Region, SCADA Code, WBS Number, " &
+                                          "Section Head and Branch Head.",
+                                          NotificationType.Error
+                                      ),
+
+                                      IfError(
+                                          // 1. Save latest form values, including both signers
+                                          Set(
+                                              varSelectedRequest,
+                                              Patch(
+                                                  handoverRequests,
+                                                  varSelectedRequest,
+                                                  {
+                                                      'External Reference Number': _externalRef,
+                                                      'Project Designation': _projDesignation,
+                                                      'Project Number': _projNum,
+                                                      'Substation SCADA Code': _scada,
+                                                      Region: _regionText,
+                                                      'WBS Number': _wbs,
+                                                      'Additional Remarks': _remarks,
+                                                      'Document Type': If(IsBlank(_docType), Blank(), {Value: _docType}),
+                                                      'Apparatus Type': {Value: _apparatus},
+
+                                                      // Section Head
+                                                      'Signer 1': {
+                                                          '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                                          Claims: "i:0#.f|membership|" & Lower(_signer1Mail),
+                                                          DisplayName: _signer1Name,
+                                                          Email: _signer1Mail,
+                                                          Department: "",
+                                                          JobTitle: "",
+                                                          Picture: ""
+                                                      },
+
+                                                      // Branch Head
+                                                      'Signer 2': {
+                                                          '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                                          Claims: "i:0#.f|membership|" & Lower(_signer2Mail),
+                                                          DisplayName: _signer2Name,
+                                                          Email: _signer2Mail,
+                                                          Department: "",
+                                                          JobTitle: "",
+                                                          Picture: ""
+                                                      },
+
+                                                      // Document Recipient
+                                                      'Document Recipient': If(
+                                                          IsBlank(_recipientMail),
+                                                          Blank(),
+                                                          {
+                                                              '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                                              Claims: "i:0#.f|membership|" & Lower(_recipientMail),
+                                                              DisplayName: _recipientName,
+                                                              Email: _recipientMail,
+                                                              Department: "",
+                                                              JobTitle: "",
+                                                              Picture: ""
+                                                          }
+                                                      )
+                                                  }
+                                              )
+                                          );
+
+                                          // 2. Reload saved record
+                                          Set(
+                                              varSelectedRequest,
+                                              LookUp(
+                                                  handoverRequests,
+                                                  ID = varSelectedRequest.ID
+                                              )
+                                          );
+
+                                          // 3. Claim internal reference if blank
+                                          If(
+                                              IsBlank(varSelectedRequest.Title),
+
+                                              Set(
+                                                  varRefResult,
+                                                  'ClaimExternalReference'.Run(
+                                                      _user,
+                                                      _projNum,
+                                                      _projCombined,
+                                                      _user,
+                                                      _apparatus
+                                                  )
+                                              );
+
+                                              Set(
+                                                  varRefNo,
+                                                  varRefResult.referenceno
+                                              ),
+
+                                              Set(
+                                                  varRefNo,
+                                                  varSelectedRequest.Title
+                                              )
+                                          );
+
+                                          // 4. Check reference result
+                                          If(
+                                              IsBlank(varRefNo),
+
+                                              Notify(
+                                                  "Could not claim an internal reference. Request was not submitted.",
+                                                  NotificationType.Error
+                                              ),
+
+                                              // 5. Save internal reference to Title
+                                              Set(
+                                                  varSelectedRequest,
+                                                  Patch(
+                                                      handoverRequests,
+                                                      varSelectedRequest,
+                                                      {
+                                                          Title: varRefNo
+                                                      }
+                                                  )
+                                              );
+
+                                              // 6. Generate OHC
+                                              Set(
+                                                  varPDFResult,
+                                                  'powerapps-ohc'.Run(
+                                                      _projCombined,
+                                                      _wbs,
+                                                      _apparatus,
+                                                      _regionValue,
+                                                      _externalRef,
+                                                      varRefNo,
+                                                      _scada
+                                                  )
+                                              );
+
+                                              Set(
+                                                  varPDFUrl,
+                                                  varPDFResult.pdfurl
+                                              );
+
+                                              // 7. Save PDF URL and move to Awaiting Section Head
+                                              If(
+                                                  !IsBlank(varPDFUrl),
+
+                                                  Set(
+                                                      varSelectedRequest,
+                                                      Patch(
+                                                          handoverRequests,
+                                                          varSelectedRequest,
+                                                          {
+                                                              'Operation Handover Cert URL': varPDFUrl,
+                                                              Status: {
+                                                                  Value: stS1
+                                                              }
+                                                          }
+                                                      )
+                                                  );
+
+                                                  // Review history entry
+                                                  Patch(
+                                                      handoverHistory,
+                                                      Defaults(handoverHistory),
+                                                      {
+                                                          Title: "Request " & varSelectedRequest.ID,
+                                                          RequestID: varSelectedRequest.ID,
+                                                          Action: "Submitted",
+                                                          Stage: "Requestor",
+                                                          ActorName: varCurrentUser.displayName,
+                                                          ActorEmail: Lower(varCurrentUser.mail),
+                                                          Comments: ""
+                                                      }
+                                                  );
+
+                                                  Notify(
+                                                      "Submitted for Section Head approval. Internal reference: " & varRefNo,
+                                                      NotificationType.Success
+                                                  ),
+
+                                                  Notify(
+                                                      "Internal reference claimed, but OHC generation failed. Please retry.",
+                                                      NotificationType.Warning
+                                                  )
+                                              )
+                                          ),
+
+                                          Notify(
+                                              "Submission failed: " & FirstError.Message,
+                                              NotificationType.Error
+                                          )
+                                      )
+                                  )
+                              )
+                          )
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 69, 120, 1)
+                        Text: ="Submit for Approval"
+                        Visible: |-
+                          =!varApprovalMode &&
+                              (
+                                  IsBlank(varSelectedRequest) ||
+                                  (
+                                      varSelectedRequest.Status.Value = stDraft &&
+                                      Lower(varSelectedRequest.'Created By'.Email) in varMyIds
+                                  )
+                              )
+                        Width: =200
